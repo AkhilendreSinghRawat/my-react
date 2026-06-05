@@ -1,4 +1,5 @@
-import type { MyChild } from "./types.js";
+import type { MyChild } from "../types.js";
+import { applyProps } from "./apply-props.js";
 
 export const render = (element: MyChild, container: HTMLElement | null) => {
   if (container == null || element == null || typeof element === "boolean") {
@@ -20,11 +21,7 @@ export const render = (element: MyChild, container: HTMLElement | null) => {
 
   const domNode = document.createElement(element.type as string);
 
-  if (element.props) {
-    for (const key in element.props) {
-      (domNode as any)[key] = element.props[key];
-    }
-  }
+  applyProps(domNode, element.props ?? {});
 
   element.children.forEach((child) => render(child, domNode));
 

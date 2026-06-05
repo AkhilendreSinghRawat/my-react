@@ -4,7 +4,14 @@ const { createElement, render } = MyReact;
 
 const app = createElement(
   "div",
-  { id: "box" },
+  {
+    id: "box",
+    style: {
+      border: "1px solid black",
+      padding: "10px",
+      backgroundColor: "lightgray",
+    },
+  },
   createElement("h1", null, "Hello from my-react!"),
   createElement("p", null, "Rendered with my own React 🎉"),
 );
